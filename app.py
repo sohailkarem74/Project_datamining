@@ -20,7 +20,6 @@ CLUSTER_NAMES = {
 CLUSTER_DESCRIPTIONS = {
     0: "Listings in complexes that offer many amenities.",
     1: "Compact listings with the highest rent per square foot.",
-    2: "Mid-size listings with relatively few amenities.",
     3: "Larger apartments suited to families.",
 }
 
@@ -558,11 +557,9 @@ def main():
         nearest_cluster = int(distances.idxmin())
 
         st.success(f"Closest cluster: **{CLUSTER_NAMES[nearest_cluster]}**")
-        st.write(CLUSTER_DESCRIPTIONS[nearest_cluster])
-        st.caption(
-            "This is an approximation based on standardized cluster averages, "
-            "not a prediction from the original clustering model."
-        )
+        description = CLUSTER_DESCRIPTIONS.get(nearest_cluster)
+        if description:
+            st.write(description)
 
 
 if __name__ == "__main__":
